@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eunice's Business English Archive</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 16px 24px;
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .stats-bar strong { color: var(--text); }
+
+    nav.tabs {
+      max-width: 980px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .lesson-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lesson-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .lesson-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 18px 0 10px;
+    }
+
+    .chunk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .chunk-item {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid transparent;
+    }
+    .chunk-item:hover { border-color: var(--border); background: #fff; }
+    .chunk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .chunk-phrase {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+    .chunk-meaning {
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .chunk-example {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .tts-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tts-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+    .upgrade-item {
+      border-left: 3px solid var(--primary);
+      background: var(--surface-2);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 10px;
+    }
+    .orig-line {
+      font-size: 0.88rem;
+      color: var(--danger);
+      text-decoration: line-through;
+    }
+    .imp-line {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #065f46;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .note-line {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .feedback-box {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .feedback-box ul { padding-left: 18px; }
+    .feedback-box li { font-size: 0.9rem; color: #7f1d1d; margin-bottom: 6px; }
+
+    /* Flashcards */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .flashcard-stage {
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .fc-prompt {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+    .fc-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .fc-answer {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--success-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      display: none;
+    }
+    .fc-answer.visible { display: block; }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .grade-result {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--success-soft); color: #065f46; border: 1px solid #a7f3d0; }
+    .grade-retry { background: var(--warning-soft); color: #92400e; border: 1px solid #fde68a; }
+
+    .timer-display {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-display.urgent { color: var(--danger); }
+
+    .search-bar {
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .guide-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.88rem;
+      margin-top: 14px;
+    }
+    .guide-box ol { padding-left: 20px; margin-top: 6px; }
+    .guide-box li { margin-bottom: 5px; }
+    code {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Eunice's Business English Archive</h1>
+      <span class="badge">PM / PO 실무 영어</span>
+    </div>
+    <div class="stats-bar">
+      <span>수업 <strong id="stat-lessons">0</strong>회</span>
+      <span>총 항목 <strong id="stat-total">0</strong>개</span>
+      <span>암기 완료 <strong id="stat-mastered">0</strong>개</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="notes">📚 학습 노트 아카이브</button>
+  <button class="tab-btn" data-tab="flashcards">🗂️ 누적 랜덤 플래시카드</button>
+  <button class="tab-btn" data-tab="cloze">⏱️ 청크 빈칸 인출 타이머</button>
+  <button class="tab-btn" data-tab="register">🎩 레지스터 변환 챌린지</button>
+  <button class="tab-btn" data-tab="manage">➕ 데이터 추가·관리</button>
+</nav>
+
+<main>
+  <!-- 1. 학습 노트 아카이브 -->
+  <section id="tab-notes" class="panel active">
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="표현, 뜻, 예문, 날짜 검색 (예: phase out, drop-off, 2026-12-02)..." />
+    </div>
+    <div id="lessons-container"></div>
+  </section>
+
+  <!-- 2. 누적 랜덤 플래시카드 -->
+  <section id="tab-flashcards" class="panel">
+    <div class="card">
+      <div class="controls-row">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <label style="font-size:0.88rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="filter-unmastered" /> 오답·미암기 항목만 집중 복습
+          </label>
+          <select id="fc-type-filter" style="width:auto; margin-top:0; padding:6px 10px;">
+            <option value="all">전체 유형 (청크 + 문장 교정)</option>
+            <option value="chunk">핵심 청크만</option>
+            <option value="upgrade">문장 업그레이드(영작)만</option>
+          </select>
+        </div>
+        <button class="btn btn-outline" id="shuffle-fc-btn">🔀 덱 다시 섞기</button>
+      </div>
+
+      <div class="flashcard-stage" id="fc-stage">
+        <div class="fc-meta">
+          <span id="fc-progress">1 / 1</span>
+          <span id="fc-source-date" class="badge"></span>
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; color:var(--text);">
+            <input type="checkbox" id="fc-mastered-checkbox" /> 암기 완료 체크
+          </label>
+        </div>
+
+        <div id="fc-body">
+          <div class="fc-sub" id="fc-category-label"></div>
+          <div class="fc-prompt" id="fc-prompt-text"></div>
+          <div class="fc-sub" id="fc-hint-text"></div>
+
+          <div id="fc-typing-area" style="display:none; margin-top:12px;">
+            <input type="text" id="fc-user-input" placeholder="프로페셔널한 영어 문장으로 직접 입력해 보세요..." />
+            <div style="margin-top:8px; display:flex; gap:8px;">
+              <button class="btn" id="fc-check-btn">채점 및 정답 비교</button>
+            </div>
+            <div id="fc-grade-feedback"></div>
+          </div>
+
+          <div class="fc-answer" id="fc-answer-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong id="fc-answer-main" style="font-size:1.05rem; color:#065f46;"></strong>
+              <button class="tts-btn" id="fc-tts-btn">🔊 듣기</button>
+            </div>
+            <p id="fc-answer-sub" style="font-size:0.88rem; color:#047857; margin-top:6px;"></p>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px;">
+          <button class="btn btn-outline" id="fc-prev-btn">← 이전 카드</button>
+          <button class="btn" id="fc-reveal-btn">정답 확인</button>
+          <button class="btn btn-outline" id="fc-next-btn">다음 카드 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 청크 빈칸 인출 타이머 -->
+  <section id="tab-cloze" class="panel">
+    <div class="card">
+      <div class="controls-row">
+        <div>
+          <strong>⏱️ 제한 시간 내 핵심 청크 인출 훈련</strong>
+          <p style="font-size:0.85rem; color:var(--text-muted);">문맥을 보고 빈칸에 들어갈 비즈니스 청크를 제한 시간 안에 떠올려 입력하세요.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <select id="cloze-seconds" style="width:auto; margin-top:0; padding:6px 10px;">
+            <option value="10">10초</option>
+            <option value="15" selected>15초</option>
+            <option value="20">20초</option>
+          </select>
+          <div class="timer-display" id="cloze-timer">15s</div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-2); padding:18px; border-radius:10px; margin-bottom:14px;">
+        <div style="font-size:0.84rem; color:var(--primary); font-weight:700;" id="cloze-meaning"></div>
+        <div style="font-size:1.1rem; font-weight:600; margin-top:8px;" id="cloze-sentence"></div>
+      </div>
+
+      <input type="text" id="cloze-input" placeholder="빈칸에 들어갈 핵심 표현을 입력하세요..." />
+      <div id="cloze-result" style="margin-top:10px;"></div>
+
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button class="btn" id="cloze-submit-btn">제출 확인</button>
+        <button class="btn btn-outline" id="cloze-next-btn">다음 문제 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 레지스터 변환 챌린지 -->
+  <section id="tab-register" class="panel">
+    <div class="card">
+      <div class="controls-row">
+        <div>
+          <strong>🎩 레지스터 스위칭 (구어체 → 임원·타팀 공식 보고체)</strong>
+          <p style="font-size:0.85rem; color:var(--text-muted);">일상적인 구어체 표현을 비즈니스 미팅·보고에 어울리는 프로페셔널한 문장으로 바꿔보세요.</p>
+        </div>
+        <button class="btn btn-outline" id="reg-next-btn">다른 상황 보기 →</button>
+      </div>
+
+      <div style="background:var(--warning-soft); border:1px solid #fde68a; padding:14px; border-radius:10px; margin-bottom:12px;">
+        <div style="font-size:0.8rem; font-weight:700; color:#92400e;">💬 편한 구어체 / 직역투</div>
+        <div style="font-size:1rem; font-weight:600; margin-top:4px;" id="reg-casual"></div>
+      </div>
+
+      <textarea id="reg-input" rows="2" placeholder="임원 보고나 타팀 협업 시 사용할 포멀한 영어 문장으로 바꿔 써보세요..."></textarea>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <button class="btn" id="reg-check-btn">모범 비즈니스 표현 비교</button>
+      </div>
+
+      <div class="fc-answer" id="reg-answer-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong id="reg-formal" style="color:#065f46;"></strong>
+          <button class="tts-btn" id="reg-tts-btn">🔊 듣기</button>
+        </div>
+        <p id="reg-note" style="font-size:0.85rem; color:#047857; margin-top:6px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 데이터 추가·관리 -->
+  <section id="tab-manage" class="panel">
+    <div class="card">
+      <h2 style="font-size:1.05rem; margin-bottom:6px;">➕ 새 수업 JSON 데이터 추가</h2>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
+        수업 후 제공되는 JSON 블록을 아래에 붙여넣고 <strong>[아카이브에 추가]</strong>를 누르면 기존 데이터와 암기 진도는 유지된 채 누적 저장됩니다.
+      </p>
+      <textarea id="json-input" rows="8" placeholder='{"date": "2026-12-03", "title": "...", "chunks": [...], "upgrades": [...], "feedback": [...]}'></textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+        <button class="btn" id="add-json-btn">아카이브에 추가</button>
+        <button class="btn btn-outline" id="export-json-btn">📤 전체 데이터 백업(복사)</button>
+        <button class="btn btn-danger" id="reset-data-btn">기본 데이터로 재동기화</button>
+      </div>
+      <div id="manage-msg" style="margin-top:10px; font-size:0.88rem; font-weight:600;"></div>
+
+      <div class="guide-box">
+        <strong>🌐 평생 쓰는 단일 고정 주소(URL)로 배포하는 방법</strong>
+        <ol>
+          <li>이 <code>index.html</code> 파일을 본인 GitHub 계정의 새 저장소(예: <code>english-archive</code>)에 업로드합니다.</li>
+          <li>저장소의 <strong>Settings → Pages → Branch: main</strong>을 선택해 저장하면 <code>https://[아이디].github.io/english-archive/</code> 고정 주소가 생성됩니다.</li>
+          <li>이후에는 해당 고정 주소에 접속해 <strong>[➕ 데이터 추가·관리]</strong> 탭에서 새 수업 JSON만 붙여넣으면 계속 누적 관리할 수 있습니다. (기기 변경 시에는 <code>전체 데이터 백업</code>으로 JSON을 옮기세요.)</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DEFAULT_LESSONS = [
+  {
+    date: "2026-12-02",
+    title: "필라테스 루틴, 퍼널 지표·이탈률, 그리고 물류 파손 기준 정립 사례",
+    chunks: [
+      { phrase: "phase out", meaning: "단계적으로 폐지하다, 종료하다", example: "We decided to phase out legacy features that no longer drive value." },
+      { phrase: "drop-off rate", meaning: "이탈률 (퍼널 중도 이탈)", example: "We noticed a sharp drop-off rate midway through the product search funnel." },
+      { phrase: "put oneself in [someone's] shoes", meaning: "~의 입장이 되어보다", example: "I try to put myself in the customer's shoes when prioritizing UX fixes." },
+      { phrase: "from scratch", meaning: "처음부터, 무에서부터", example: "We built the new damage assessment guideline from scratch." },
+      { phrase: "have a shared understanding of ~", meaning: "~에 대해 공통된 이해를 갖다", example: "We need a shared understanding of priorities before starting the sprint." },
+      { phrase: "align perspectives", meaning: "관점·입장을 조율하다", example: "Part of my role as PO is aligning perspectives across different teams." },
+      { phrase: "pinpoint the root cause", meaning: "근본 원인을 정확히 짚어내다", example: "We analyzed the funnel data to pinpoint the root cause of user exits." },
+      { phrase: "narrow down", meaning: "범위를 좁히다, 압축하다", example: "We narrowed down over a thousand damage photos into clear categories." },
+      { phrase: "sellable condition", meaning: "판매 가능한 상태", example: "The guideline clarified what counts as damaged versus still in sellable condition." },
+      { phrase: "place an order", meaning: "주문하다", example: "Once a customer places an order, the fulfillment flow begins." },
+      { phrase: "oversee all aspects of ~", meaning: "~의 전반을 총괄하다", example: "As a PO, I oversee all aspects of our product roadmap and discovery flow." },
+      { phrase: "bottleneck / blocker", meaning: "병목 구간 / 진행을 가로막는 요인", example: "Unclear criteria created a blocker for warehouse operators and sellers." }
+    ],
+    upgrades: [
+      {
+        original: "I lack of will to work out at home.",
+        improved: "I lack the willpower to work out at home.",
+        note: "lack은 타동사로 바로 목적어를 취하거나(lack willpower), 명사형으로 쓸 때 a lack of willpower처럼 씁니다."
+      },
+      {
+        original: "One thirds of me are fat.",
+        improved: "One-third of my body weight is fat.",
+        note: "분수 one-third는 단수 취급하며, 신체 맥락에서는 my body weight나 body fat ratio로 구체화합니다."
+      },
+      {
+        original: "We faced out that feature.",
+        improved: "We phased that feature out.",
+        note: "단계적 종료·폐지는 face out이 아니라 phase out입니다."
+      },
+      {
+        original: "Failure rate is the number of people who exit in the middle of their searching journey.",
+        improved: "The drop-off rate is the share of users who exit midway through their search journey.",
+        note: "프로덕트 지표 맥락에서는 failure rate보다 drop-off rate가 훨씬 정확합니다."
+      },
+      {
+        original: "I made a new manual for damaged product at warehouse.",
+        improved: "I created a standardized damage manual for warehouse inventory.",
+        note: "기준 정립 맥락에서는 standardized damage manual/guideline이 프로페셔널합니다."
+      },
+      {
+        original: "I align their perspectives and find a solution.",
+        improved: "I align stakeholder perspectives to reach a solution that supports our business goals.",
+        note: "누구의 관점인지(stakeholder / cross-functional)를 명시하면 문장 완결도가 높아집니다."
+      }
+    ],
+    feedback: [
+      "물류·창고 배경 설명이 길어져 핵심 결론과 본인 기여가 뒤늦게 드러났습니다. 결론 한 줄부터 먼저 던지세요.",
+      "즉석에서 길게 설명할 때 주어·동사 수일치(there were, she talks)와 과거 시제가 흔들렸습니다. 문장을 짧게 끊어 정확도를 높이세요.",
+      "말이 막히거나 난감할 때 웃음으로 덮기보다 'Let me rephrase that.' 같은 짧은 전환 문장으로 호흡을 정돈하세요."
+    ]
+  },
+  {
+    date: "2026-12-01",
+    title: "조직 개편, R&R 범위 조율, 그리고 오랜만에 감각 되살리기",
+    chunks: [
+      { phrase: "knock off some rust", meaning: "녹을 털어내다, 오랜만에 감각을 되살리다", example: "It took a few minutes to knock off some rust since I hadn't spoken English in a while." },
+      { phrase: "get [one's] muscles going again", meaning: "~하는 감각/근육을 다시 깨우다", example: "Regular speaking sessions help me get my English muscles going again." },
+      { phrase: "still up in the air", meaning: "아직 미정이다, 불확실하다", example: "Our Q1 roadmap is still up in the air due to the reorganization." },
+      { phrase: "get back into [something] after a break", meaning: "휴식 후 ~을 다시 시작하다/익숙해지다", example: "It feels great to get back into a study routine after a short break." },
+      { phrase: "outside my scope", meaning: "내 업무 범위 밖이다", example: "That request falls outside my scope as a Product Owner." },
+      { phrase: "push back on ~", meaning: "(무리한 요청·일정에) 이의를 제기하다, 조율하다", example: "I had to push back on the timeline because the requirements weren't clear." },
+      { phrase: "in the middle of ~", meaning: "~하는 도중에, 한창 ~중이다", example: "We are currently in the middle of a team restructuring." },
+      { phrase: "revamp / reorganization", meaning: "전면 개편 / 조직 개편", example: "The company is going through a major reorganization this quarter." }
+    ],
+    upgrades: [
+      {
+        original: "It's not my task so I revoked it.",
+        improved: "That request was outside my scope, so I pushed back on it.",
+        note: "revoke는 법적 취소 느낌입니다. 업무 범위 밖 요청 거절은 outside my scope + push back on을 씁니다."
+      },
+      {
+        original: "Next year plan is not decided yet because of team change.",
+        improved: "Next year's roadmap is still up in the air due to the ongoing reorganization.",
+        note: "미정 상태는 still up in the air, 조직 개편은 reorganization으로 표현하면 훨씬 자연스럽습니다."
+      }
+    ],
+    feedback: [
+      "문장을 완성하기 전에 웃음이나 추임새(Mhm, Yeah)로 흐름을 끊는 습관을 줄여야 비즈니스 대화의 무게감이 삽니다.",
+      "지시어(he, that people, the ask)를 모호하게 쓰지 말고 이해관계자·팀명을 명확히 지칭하세요."
+    ]
+  }
+];
+
+const REGISTER_CHALLENGES = [
+  {
+    casual: "I didn't do that because it's not my job.",
+    formal: "That request fell outside my scope, so I aligned with the relevant team to hand it over.",
+    note: "단순 거절보다 업무 범위(scope)를 명확히 짚고 후속 조치를 언급하면 훨씬 프로페셔널합니다."
+  },
+  {
+    casual: "Many users leave the page when they search for products.",
+    formal: "We are seeing a high drop-off rate midway through the product discovery funnel.",
+    note: "leave the page 대신 퍼널 지표 용어인 drop-off rate와 product discovery funnel을 사용합니다."
+  },
+  {
+    casual: "We stopped using the old system because nobody used it.",
+    formal: "We phased out the legacy system due to low adoption and maintenance overhead.",
+    note: "stop using 대신 phase out과 legacy system을 쓰면 임원 보고 톤에 맞습니다."
+  },
+  {
+    casual: "Different teams want different things, so I talked to them to agree.",
+    formal: "I aligned cross-functional stakeholder perspectives to agree on a unified solution.",
+    note: "관점 조율은 align stakeholder perspectives가 핵심 청크입니다."
+  },
+  {
+    casual: "I made rules for broken items in the warehouse.",
+    formal: "I established standardized damage assessment guidelines for warehouse inventory.",
+    note: "단순 make rules보다 establish standardized guidelines가 직무 역량을 잘 드러냅니다."
+  }
+];
+
+const STORAGE_KEY_LESSONS = "eunice_eng_lessons_v2";
+const STORAGE_KEY_MASTERED = "eunice_eng_mastered_v2";
+
+let lessons = [];
+let masteredMap = {};
+let fcDeck = [];
+let fcIndex = 0;
+let clozeItems = [];
+let clozeIndex = 0;
+let clozeInterval = null;
+let clozeRemaining = 15;
+let regIndex = 0;
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LESSONS));
+    if (Array.isArray(saved) && saved.length > 0) {
+      const existingDates = new Set(saved.map(l => l.date));
+      const merged = [...saved];
+      DEFAULT_LESSONS.forEach(def => {
+        if (!existingDates.has(def.date)) merged.push(def);
+      });
+      merged.sort((a, b) => b.date.localeCompare(a.date));
+      lessons = merged;
+    } else {
+      lessons = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+    }
+  } catch (e) {
+    lessons = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+  }
+  saveLessons();
+
+  try {
+    masteredMap = JSON.parse(localStorage.getItem(STORAGE_KEY_MASTERED)) || {};
+  } catch (e) {
+    masteredMap = {};
+  }
+}
+
+function saveLessons() {
+  localStorage.setItem(STORAGE_KEY_LESSONS, JSON.stringify(lessons));
+}
+
+function saveMastered() {
+  localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify(masteredMap));
+  updateStats();
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.96;
+  window.speechSynthesis.speak(u);
+}
+
+function getAllItems() {
+  const items = [];
+  lessons.forEach(lesson => {
+    (lesson.chunks || []).forEach((c, idx) => {
+      items.push({
+        id: `${lesson.date}_chunk_${idx}_${c.phrase}`,
+        type: "chunk",
+        date: lesson.date,
+        prompt: c.meaning,
+        hint: "이 뜻에 해당하는 비즈니스 청크(덩어리 표현)를 떠올려 보세요.",
+        answer: c.phrase,
+        sub: `예문: "${c.example}"`,
+        example: c.example
+      });
+    });
+    (lesson.upgrades || []).forEach((u, idx) => {
+      items.push({
+        id: `${lesson.date}_upg_${idx}_${u.improved}`,
+        type: "upgrade",
+        date: lesson.date,
+        prompt: u.original,
+        hint: u.note || "더 자연스럽고 프로페셔널한 비즈니스 문장으로 바꿔보세요.",
+        answer: u.improved,
+        sub: u.note || ""
+      });
+    });
+  });
+  return items;
+}
+
+function updateStats() {
+  const all = getAllItems();
+  const masteredCount = all.filter(item => masteredMap[item.id]).length;
+  document.getElementById("stat-lessons").textContent = lessons.length;
+  document.getElementById("stat-total").textContent = all.length;
+  document.getElementById("stat-mastered").textContent = masteredCount;
+}
+
+function renderNotes(filterText = "") {
+  const container = document.getElementById("lessons-container");
+  const q = filterText.trim().toLowerCase();
+  container.innerHTML = "";
+
+  lessons.forEach(lesson => {
+    const chunks = (lesson.chunks || []).filter(c =>
+      !q || c.phrase.toLowerCase().includes(q) || c.meaning.toLowerCase().includes(q) || c.example.toLowerCase().includes(q) || lesson.date.includes(q)
+    );
+    const upgrades = (lesson.upgrades || []).filter(u =>
+      !q || u.original.toLowerCase().includes(q) || u.improved.toLowerCase().includes(q) || (u.note || "").toLowerCase().includes(q) || lesson.date.includes(q)
+    );
+    if (q && chunks.length === 0 && upgrades.length === 0) return;
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    let chunksHtml = chunks.map(c => `
+      <div class="chunk-item">
+        <div class="chunk-top">
+          <span class="chunk-phrase">${c.phrase}</span>
+          <button class="tts-btn" onclick="speak('${c.phrase.replace(/'/g, "\'")}')">🔊</button>
+        </div>
+        <div class="chunk-meaning">${c.meaning}</div>
+        <div class="chunk-example">"${c.example}"</div>
+      </div>
+    `).join("");
+
+    let upgradesHtml = upgrades.map(u => `
+      <div class="upgrade-item">
+        <div class="orig-line">${u.original}</div>
+        <div class="imp-line">
+          <span>→ ${u.improved}</span>
+          <button class="tts-btn" onclick="speak('${u.improved.replace(/'/g, "\'")}')">🔊</button>
+        </div>
+        ${u.note ? `<div class="note-line">💡 ${u.note}</div>` : ""}
+      </div>
+    `).join("");
+
+    let feedbackHtml = (lesson.feedback && lesson.feedback.length > 0 && !q) ? `
+      <div class="section-label">🔥 냉정 팩폭 피드백</div>
+      <div class="feedback-box">
+        <ul>${lesson.feedback.map(f => `<li>${f}</li>`).join("")}</ul>
+      </div>
+    ` : "";
+
+    card.innerHTML = `
+      <div class="lesson-header">
+        <div>
+          <span class="lesson-date">${lesson.date}</span>
+          <div class="lesson-title">${lesson.title}</div>
+        </div>
+      </div>
+      ${chunks.length ? `<div class="section-label">📌 핵심 청크 & 콜로케이션 (${chunks.length})</div><div class="chunk-grid">${chunksHtml}</div>` : ""}
+      ${upgrades.length ? `<div class="section-label" style="margin-top:22px;">🎯 문장 업그레이드 (${upgrades.length})</div>${upgradesHtml}` : ""}
+      ${feedbackHtml}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function buildFlashcardDeck(shuffle = true) {
+  const onlyUnmastered = document.getElementById("filter-unmastered").checked;
+  const typeFilter = document.getElementById("fc-type-filter").value;
+  let items = getAllItems();
+
+  if (typeFilter !== "all") {
+    items = items.filter(i => i.type === typeFilter);
+  }
+  if (onlyUnmastered) {
+    items = items.filter(i => !masteredMap[i.id]);
+  }
+  if (shuffle) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+  }
+  fcDeck = items;
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const answerBox = document.getElementById("fc-answer-box");
+  const typingArea = document.getElementById("fc-typing-area");
+  const gradeFeedback = document.getElementById("fc-grade-feedback");
+  const userInput = document.getElementById("fc-user-input");
+
+  answerBox.classList.remove("visible");
+  gradeFeedback.innerHTML = "";
+  userInput.value = "";
+
+  if (fcDeck.length === 0) {
+    document.getElementById("fc-progress").textContent = "0 / 0";
+    document.getElementById("fc-source-date").textContent = "-";
+    document.getElementById("fc-category-label").textContent = "";
+    document.getElementById("fc-prompt-text").textContent = "조건에 맞는 복습 카드가 없습니다! 필터를 해제해 보세요.";
+    document.getElementById("fc-hint-text").textContent = "";
+    typingArea.style.display = "none";
+    document.getElementById("fc-mastered-checkbox").checked = false;
+    return;
+  }
+
+  const card = fcDeck[fcIndex];
+  document.getElementById("fc-progress").textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+  document.getElementById("fc-source-date").textContent = card.date;
+  document.getElementById("fc-mastered-checkbox").checked = !!masteredMap[card.id];
+
+  if (card.type === "chunk") {
+    document.getElementById("fc-category-label").textContent = "🧩 핵심 청크 인출";
+    document.getElementById("fc-prompt-text").textContent = card.prompt;
+    document.getElementById("fc-hint-text").textContent = card.hint;
+    typingArea.style.display = "none";
+  } else {
+    document.getElementById("fc-category-label").textContent = "✍️ 문장 업그레이드 (직접 영작 후 비교)";
+    document.getElementById("fc-prompt-text").textContent = `원문: "${card.prompt}"`;
+    document.getElementById("fc-hint-text").textContent = `포인트: ${card.hint}`;
+    typingArea.style.display = "block";
+  }
+
+  document.getElementById("fc-answer-main").textContent = card.answer;
+  document.getElementById("fc-answer-sub").textContent = card.sub;
+}
+
+function gradeSentence(userText, targetText) {
+  const clean = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(/\s+/).filter(Boolean);
+  const uWords = clean(userText);
+  const tWords = clean(targetText);
+  if (uWords.length < 3) return { pass: false, msg: "조금 더 완전한 문장으로 작성해 보세요." };
+
+  const stopWords = new Set(["the", "a", "an", "to", "of", "in", "on", "at", "for", "and", "is", "are", "was", "were", "that", "it", "i", "we", "my", "our"]);
+  const keyTarget = tWords.filter(w => !stopWords.has(w));
+  const matched = keyTarget.filter(w => uWords.some(uw => uw.startsWith(w.slice(0, 4))));
+  const ratio = keyTarget.length ? matched.length / keyTarget.length : 1;
+
+  if (ratio >= 0.5) {
+    return { pass: true, msg: "✅ 핵심 키워드와 프로페셔널한 뉘앙스가 잘 반영되었습니다! 아래 기준 모범 문장과 표현을 비교해 보세요." };
+  }
+  return { pass: false, msg: "⚠️ 핵심 비즈니스 어휘가 조금 빠졌습니다. 아래 기준 모범 문장의 핵심 표현을 확인해 보세요." };
+}
+
+// Cloze Timer
+function buildClozeList() {
+  clozeItems = [];
+  lessons.forEach(l => {
+    (l.chunks || []).forEach(c => {
+      const basePhrase = c.phrase.replace(/\[.*?\]/g, "").split("/")[0].trim();
+      const regex = new RegExp(basePhrase.replace(/[.*+?^${}()|[\]\]/g, "\$&"), "i");
+      if (regex.test(c.example)) {
+        clozeItems.push({
+          meaning: c.meaning,
+          answer: basePhrase,
+          masked: c.example.replace(regex, "________"),
+          full: c.example
+        });
+      }
+    });
+  });
+  clozeItems.sort(() => Math.random() - 0.5);
+  clozeIndex = 0;
+}
+
+function startClozeQuestion() {
+  clearInterval(clozeInterval);
+  if (clozeItems.length === 0) buildClozeList();
+  const item = clozeItems[clozeIndex % clozeItems.length];
+  document.getElementById("cloze-meaning").textContent = `뜻: ${item.meaning}`;
+  document.getElementById("cloze-sentence").textContent = item.masked;
+  document.getElementById("cloze-input").value = "";
+  document.getElementById("cloze-result").innerHTML = "";
+
+  clozeRemaining = parseInt(document.getElementById("cloze-seconds").value, 10) || 15;
+  const timerEl = document.getElementById("cloze-timer");
+  timerEl.textContent = `${clozeRemaining}s`;
+  timerEl.classList.remove("urgent");
+
+  clozeInterval = setInterval(() => {
+    clozeRemaining--;
+    timerEl.textContent = `${clozeRemaining}s`;
+    if (clozeRemaining <= 5) timerEl.classList.add("urgent");
+    if (clozeRemaining <= 0) {
+      clearInterval(clozeInterval);
+      checkClozeAnswer(true);
+    }
+  }, 1000);
+}
+
+function checkClozeAnswer(timedOut = false) {
+  clearInterval(clozeInterval);
+  const item = clozeItems[clozeIndex % clozeItems.length];
+  const val = document.getElementById("cloze-input").value.trim().toLowerCase();
+  const ans = item.answer.toLowerCase();
+  const resEl = document.getElementById("cloze-result");
+
+  if (!timedOut && val && (val === ans || ans.includes(val) && val.length >= 4)) {
+    resEl.innerHTML = `<div class="grade-result grade-pass">✅ 정답! <strong>${item.full}</strong></div>`;
+  } else {
+    resEl.innerHTML = `<div class="grade-result grade-retry">${timedOut ? "⏰ 시간 종료!" : "💡 정답 확인:"} <strong>${item.answer}</strong><br><span style="font-weight:400;">전체 문장: ${item.full}</span></div>`;
+  }
+  speak(item.full);
+}
+
+// Register Challenge
+function renderRegister() {
+  const item = REGISTER_CHALLENGES[regIndex % REGISTER_CHALLENGES.length];
+  document.getElementById("reg-casual").textContent = `"${item.casual}"`;
+  document.getElementById("reg-input").value = "";
+  document.getElementById("reg-answer-box").classList.remove("visible");
+  document.getElementById("reg-formal").textContent = item.formal;
+  document.getElementById("reg-note").textContent = `💡 ${item.note}`;
+}
+
+// Event Listeners
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    if (btn.dataset.tab === "cloze") startClozeQuestion();
+  });
+});
+
+document.getElementById("search-input").addEventListener("input", e => renderNotes(e.target.value));
+document.getElementById("filter-unmastered").addEventListener("change", () => buildFlashcardDeck(true));
+document.getElementById("fc-type-filter").addEventListener("change", () => buildFlashcardDeck(true));
+document.getElementById("shuffle-fc-btn").addEventListener("click", () => buildFlashcardDeck(true));
+
+document.getElementById("fc-mastered-checkbox").addEventListener("change", e => {
+  if (!fcDeck[fcIndex]) return;
+  const id = fcDeck[fcIndex].id;
+  if (e.target.checked) masteredMap[id] = true;
+  else delete masteredMap[id];
+  saveMastered();
+});
+
+document.getElementById("fc-reveal-btn").addEventListener("click", () => {
+  document.getElementById("fc-answer-box").classList.add("visible");
+});
+
+document.getElementById("fc-check-btn").addEventListener("click", () => {
+  const card = fcDeck[fcIndex];
+  if (!card) return;
+  const userVal = document.getElementById("fc-user-input").value;
+  const res = gradeSentence(userVal, card.answer);
+  document.getElementById("fc-grade-feedback").innerHTML = `<div class="grade-result ${res.pass ? "grade-pass" : "grade-retry"}">${res.msg}</div>`;
+  document.getElementById("fc-answer-box").classList.add("visible");
+});
+
+document.getElementById("fc-tts-btn").addEventListener("click", () => {
+  if (fcDeck[fcIndex]) speak(fcDeck[fcIndex].answer);
+});
+
+document.getElementById("fc-prev-btn").addEventListener("click", () => {
+  if (fcDeck.length === 0) return;
+  fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+  renderFlashcard();
+});
+
+document.getElementById("fc-next-btn").addEventListener("click", () => {
+  if (fcDeck.length === 0) return;
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  renderFlashcard();
+});
+
+document.getElementById("cloze-submit-btn").addEventListener("click", () => checkClozeAnswer(false));
+document.getElementById("cloze-next-btn").addEventListener("click", () => {
+  clozeIndex++;
+  startClozeQuestion();
+});
+
+document.getElementById("reg-check-btn").addEventListener("click", () => {
+  document.getElementById("reg-answer-box").classList.add("visible");
+});
+document.getElementById("reg-tts-btn").addEventListener("click", () => {
+  const item = REGISTER_CHALLENGES[regIndex % REGISTER_CHALLENGES.length];
+  speak(item.formal);
+});
+document.getElementById("reg-next-btn").addEventListener("click", () => {
+  regIndex++;
+  renderRegister();
+});
+
+document.getElementById("add-json-btn").addEventListener("click", () => {
+  const raw = document.getElementById("json-input").value.trim();
+  const msgEl = document.getElementById("manage-msg");
+  try {
+    const parsed = JSON.parse(raw);
+    const list = Array.isArray(parsed) ? parsed : [parsed];
+    list.forEach(item => {
+      if (!item.date || !item.title) throw new Error("date와 title 필드가 필요합니다.");
+      const idx = lessons.findIndex(l => l.date === item.date);
+      if (idx >= 0) lessons[idx] = item;
+      else lessons.push(item);
+    });
+    lessons.sort((a, b) => b.date.localeCompare(a.date));
+    saveLessons();
+    renderNotes();
+    updateStats();
+    buildFlashcardDeck(true);
+    buildClozeList();
+    document.getElementById("json-input").value = "";
+    msgEl.style.color = "#065f46";
+    msgEl.textContent = `✅ ${list.length}개의 수업 데이터가 아카이브에 누적 저장되었습니다!`;
+  } catch (err) {
+    msgEl.style.color = "#dc2626";
+    msgEl.textContent = `❌ JSON 형식 오류: ${err.message}`;
+  }
+});
+
+document.getElementById("export-json-btn").addEventListener("click", () => {
+  const txt = JSON.stringify(lessons, null, 2);
+  navigator.clipboard.writeText(txt).then(() => {
+    const msgEl = document.getElementById("manage-msg");
+    msgEl.style.color = "#2563eb";
+    msgEl.textContent = "📋 전체 누적 JSON 데이터가 클립보드에 복사되었습니다!";
+  });
+});
+
+document.getElementById("reset-data-btn").addEventListener("click", () => {
+  lessons = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+  saveLessons();
+  renderNotes();
+  updateStats();
+  buildFlashcardDeck(true);
+  buildClozeList();
+  const msgEl = document.getElementById("manage-msg");
+  msgEl.style.color = "#065f46";
+  msgEl.textContent = "🔄 기본 수업 데이터(2026-12-01, 2026-12-02)로 재동기화되었습니다.";
+});
+
+// Init
+loadState();
+renderNotes();
+updateStats();
+buildFlashcardDeck(true);
+buildClozeList();
+renderRegister();
+</script>
+</body>
+</html>
